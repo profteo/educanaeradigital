@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educação na Era Digital: Navegando o Futuro da Aprendizagem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-button {
+            transition: all 0.3s ease;
+            padding-bottom: 8px;
+            border-bottom: 2px solid transparent;
+        }
+        .tab-button.active {
+            border-bottom-color: #3b82f6;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+        .quiz-option {
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-option:hover:not(:disabled) {
+            background-color: #eff6ff;
+            transform: translateX(4px);
+        }
+        .quiz-option.correct {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+            color: #166534;
+        }
+        .quiz-option.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        .draggable {
+            cursor: move;
+            transition: background-color 0.2s;
+        }
+        .drop-zone {
+            border: 2px dashed #9ca3af;
+            transition: all 0.3s ease;
+            min-height: 100px;
+        }
+        .drop-zone.over {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+            transform: scale(1.02);
+        }
+        .hero {
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.8), rgba(147, 51, 234, 0.8)), url('https://placehold.co/1200x600/e0e7ff/3730a3?text=Futuro+Digital') center/cover no-repeat;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-digital-tachograph text-blue-600 text-2xl"></i>
+                <h1 class="text-2xl font-bold text-blue-600">Educação Digital</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6 items-center">
+                <a href="#learning-environment" class="tab-button active" onclick="showTab('learning-environment', this)">Ambiente de Aprendizagem</a>
+                <a href="#policy-report" class="tab-button" onclick="showTab('policy-report', this)">Relatório de Políticas de IA</a>
+            </nav>
+            <div class="md:hidden">
+                <select id="mobile-nav" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" onchange="showTab(this.value)">
+                    <option value="learning-environment" selected>Aprendizagem</option>
+                    <option value="policy-report">Relatório de IA</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero text-white">
+            <div class="container mx-auto px-6 py-20 text-center">
+                <h2 class="text-5xl font-extrabold mb-4">Navegando o Futuro da Aprendizagem</h2>
+                <p class="text-xl max-w-3xl mx-auto mb-8">Capacite-se com as ferramentas e o conhecimento para prosperar na era digital.</p>
+                <a href="#learning-environment" class="bg-white text-blue-600 font-bold py-3 px-8 rounded-full hover:bg-gray-200 transition-transform transform hover:scale-105">Começar a Explorar</a>
+            </div>
+        </div>
+        
+        <div class="container mx-auto p-6">
+            <!-- Ambiente de Aprendizagem Interativo -->
+            <section id="learning-environment" class="tab-content">
+                <!-- Módulo 1: Cidadania e Bem-Estar Digital -->
+                <div class="mb-16">
+                    <h3 class="flex items-center text-3xl font-bold text-gray-800 border-l-4 border-blue-500 pl-4 mb-8"><i class="fas fa-shield-halved mr-3 text-blue-500"></i>Módulo 1: Cidadania e Bem-Estar Digital</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Atividade 1: Quiz de Literacia Digital -->
+                        <div class="card">
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold mb-4">Atividade 1: Quiz de Literacia Digital</h4>
+                                <p class="text-gray-600 mb-6">Teste os seus conhecimentos sobre como navegar no mundo digital de forma segura e crítica.</p>
+                                <div id="quiz-container">
+                                    <div class="mb-4">
+                                        <p class="font-medium mb-2">1. Qual é o primeiro passo para avaliar a credibilidade de uma notícia online?</p>
+                                        <div class="space-y-2">
+                                            <button class="quiz-option w-full text-left p-3 border rounded-lg" onclick="checkAnswer(this, false)">A. Partilhar imediatamente se parecer chocante.</button>
+                                            <button class="quiz-option w-full text-left p-3 border rounded-lg" onclick="checkAnswer(this, true)">B. Verificar a fonte, o autor e procurar outras fontes que confirmem a informação.</button>
+                                            <button class="quiz-option w-full text-left p-3 border rounded-lg" onclick="checkAnswer(this, false)">C. Acreditar se tiver muitos gostos e partilhas.</button>
+                                        </div>
+                                    </div>
+                                    <div id="quiz-feedback-1" class="text-sm font-medium mt-2"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Atividade 2: Cenário de Cyberbullying -->
+                        <div class="card">
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold mb-4">Atividade 2: Cenário Interativo</h4>
+                                <p class="text-gray-600 mb-4">Vê um colega a ser alvo de comentários ofensivos num grupo online da turma. O que faz?</p>
+                                <select id="cyberbullying-scenario" class="w-full p-3 border rounded-lg bg-white focus:ring-2 focus:ring-blue-500">
+                                    <option value="ignore">A. Ignorar a situação para não se envolver.</option>
+                                    <option value="confront">B. Responder diretamente aos agressores no grupo.</option>
+                                    <option value="support">C. Enviar uma mensagem privada de apoio ao colega e reportar o incidente a um professor ou responsável.</option>
+                                </select>
+                                <button class="mt-4 w-full bg-blue-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-700 transition-transform transform hover:scale-105" onclick="showScenarioFeedback()">Ver Resposta</button>
+                                <div id="scenario-feedback" class="mt-4 p-4 rounded-lg bg-gray-100 text-gray-700" style="display: none;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 2: Os Benefícios da IA na Sala de Aula (Estudos de Caso) -->
+                <div class="mb-16">
+                    <h3 class="flex items-center text-3xl font-bold text-gray-800 border-l-4 border-teal-500 pl-4 mb-8"><i class="fas fa-lightbulb mr-3 text-teal-500"></i>Módulo 2: Benefícios da IA na Sala de Aula</h3>
+                    <div class="card p-6">
+                        <h4 class="text-xl font-semibold mb-4">Estudos de Caso Interativos</h4>
+                        <p class="text-gray-600 mb-6">Explore exemplos práticos de como a IA pode transformar positivamente a educação. Clique em cada caso para expandir.</p>
+                        <div class="space-y-4">
+                            <!-- Caso 1 -->
+                            <div>
+                                <button onclick="toggleAccordion(this)" class="w-full text-left p-4 bg-gray-100 hover:bg-gray-200 rounded-lg font-semibold flex justify-between items-center transition">
+                                    <span><i class="fas fa-user-graduate mr-2 text-teal-600"></i>Caso 1: Personalização com Tutor Virtual</span>
+                                    <i class="fas fa-chevron-down transition-transform"></i>
+                                </button>
+                                <div class="accordion-content">
+                                    <div class="p-4 border-l-2 border-teal-500 ml-2 mt-2">
+                                        <p><strong>Cenário:</strong> A Sofia, aluna do 8.º ano, tem dificuldades em equações de segundo grau. Sente-se constrangida em perguntar ao professor na aula.</p>
+                                        <p class="mt-2"><strong>Solução com IA:</strong> A escola utiliza um tutor virtual que identifica as dificuldades específicas da Sofia através de um teste de diagnóstico. A plataforma cria um plano de estudo personalizado com vídeos explicativos curtos, exercícios interativos com feedback imediato e desafios adaptados ao seu ritmo.</p>
+                                        <p class="mt-2 font-semibold text-teal-700"><strong>Resultado:</strong> A Sofia ganha confiança, pratica no seu próprio tempo e consegue dominar o tópico, participando mais ativamente nas aulas.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Caso 2 -->
+                            <div>
+                                <button onclick="toggleAccordion(this)" class="w-full text-left p-4 bg-gray-100 hover:bg-gray-200 rounded-lg font-semibold flex justify-between items-center transition">
+                                    <span><i class="fas fa-chart-line mr-2 text-teal-600"></i>Caso 2: Identificação de Dificuldades</span>
+                                    <i class="fas fa-chevron-down transition-transform"></i>
+                                </button>
+                                <div class="accordion-content">
+                                    <div class="p-4 border-l-2 border-teal-500 ml-2 mt-2">
+                                        <p><strong>Cenário:</strong> O Professor Silva, de Biologia, nota que as notas no último teste foram mais baixas do que o esperado, mas não consegue identificar um padrão claro.</p>
+                                        <p class="mt-2"><strong>Solução com IA:</strong> Utiliza uma plataforma de análise de desempenho que processa os resultados dos testes. A IA revela que 70% dos alunos erraram as perguntas relacionadas com a mitose, especificamente na fase da anáfase. O sistema também agrupa os alunos com dificuldades semelhantes.</p>
+                                        <p class="mt-2 font-semibold text-teal-700"><strong>Resultado:</strong> Na aula seguinte, o Professor Silva foca a revisão neste tópico específico, usando uma abordagem diferente. Para os grupos de alunos identificados, ele distribui materiais de apoio direcionados, otimizando o tempo de aula.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Caso 3 -->
+                            <div>
+                                <button onclick="toggleAccordion(this)" class="w-full text-left p-4 bg-gray-100 hover:bg-gray-200 rounded-lg font-semibold flex justify-between items-center transition">
+                                    <span><i class="fas fa-clock mr-2 text-teal-600"></i>Caso 3: Otimização do Tempo do Professor</span>
+                                    <i class="fas fa-chevron-down transition-transform"></i>
+                                </button>
+                                <div class="accordion-content">
+                                    <div class="p-4 border-l-2 border-teal-500 ml-2 mt-2">
+                                        <p><strong>Cenário:</strong> A Professora Joana, de Português, passa grande parte do seu fim de semana a corrigir testes de escolha múltipla e composições de 120 alunos.</p>
+                                        <p class="mt-2"><strong>Solução com IA:</strong> A escola adota uma ferramenta de correção automatizada. A IA corrige instantaneamente as perguntas de escolha múltipla. Para as composições, a IA verifica a gramática, a ortografia e a estrutura, fornecendo um feedback inicial aos alunos. A Professora Joana foca-se em avaliar a criatividade, a argumentação e o pensamento crítico.</p>
+                                        <p class="mt-2 font-semibold text-teal-700"><strong>Resultado:</strong> A Professora Joana poupa mais de 8 horas por semana. Usa esse tempo para planear aulas mais interativas e dar atenção individualizada aos alunos que precisam de mais apoio.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 3: Ferramentas de IA em Ação -->
+                <div class="mb-16">
+                    <h3 class="flex items-center text-3xl font-bold text-gray-800 border-l-4 border-purple-500 pl-4 mb-8"><i class="fas fa-tools mr-3 text-purple-500"></i>Módulo 3: Ferramentas de IA em Ação</h3>
+                     <div class="card p-6">
+                        <h4 class="text-xl font-semibold mb-4">Atividade: Associar Ferramentas e Benefícios</h4>
+                        <p class="text-gray-600 mb-6">Arraste as ferramentas de IA para os seus respetivos benefícios na educação para ver como se aplicam.</p>
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <div id="tools" class="w-full md:w-1/2 space-y-2">
+                                <div class="draggable bg-blue-100 text-blue-800 p-3 rounded-lg text-center shadow-sm" draggable="true" data-benefit="personalization">Tutor Virtual Adaptativo</div>
+                                <div class="draggable bg-green-100 text-green-800 p-3 rounded-lg text-center shadow-sm" draggable="true" data-benefit="analytics">Análise de Desempenho</div>
+                                <div class="draggable bg-yellow-100 text-yellow-800 p-3 rounded-lg text-center shadow-sm" draggable="true" data-benefit="automation">Correção Automatizada</div>
+                            </div>
+                            <div class="w-full md:w-1/2 space-y-2">
+                                <div class="drop-zone p-4 rounded-lg flex items-center justify-center text-center" data-benefit="personalization" ondragover="event.preventDefault()" ondrop="drop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                                    <p class="font-semibold text-gray-700 pointer-events-none">Personalização da Aprendizagem</p>
+                                </div>
+                                <div class="drop-zone p-4 rounded-lg flex items-center justify-center text-center" data-benefit="analytics" ondragover="event.preventDefault()" ondrop="drop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                                    <p class="font-semibold text-gray-700 pointer-events-none">Identificação de Dificuldades</p>
+                                </div>
+                                <div class="drop-zone p-4 rounded-lg flex items-center justify-center text-center" data-benefit="automation" ondragover="event.preventDefault()" ondrop="drop(event)" ondragenter="dragEnter(event)" ondragleave="dragLeave(event)">
+                                    <p class="font-semibold text-gray-700 pointer-events-none">Otimização do Tempo do Professor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 4: Desafios Éticos da IA na Avaliação -->
+                <div class="mb-16">
+                    <h3 class="flex items-center text-3xl font-bold text-gray-800 border-l-4 border-red-500 pl-4 mb-8"><i class="fas fa-balance-scale-right mr-3 text-red-500"></i>Módulo 4: Desafios Éticos da IA na Avaliação</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Dilema 1 -->
+                        <div class="card">
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold mb-4">Dilema Ético 1: O Viés Algorítmico</h4>
+                                <p class="text-gray-600 mb-4"><strong>Cenário:</strong> Uma universidade de prestígio usa uma IA para filtrar milhares de candidaturas. A IA foi treinada com dados de admissões dos últimos 20 anos. O sistema começa a rejeitar consistentemente candidatos de escolas públicas e bairros de baixo rendimento, apesar das suas boas notas.</p>
+                                <button onclick="toggleVisibility('analysis-1')" class="mt-4 w-full bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700">Analisar o Risco</button>
+                                <div id="analysis-1" class="hidden mt-4 p-4 bg-red-50 border-l-4 border-red-500">
+                                    <h5 class="font-bold text-red-800">Análise do Risco</h5>
+                                    <p class="text-sm text-red-700 mt-2"><strong>Risco Principal:</strong> Discriminação e perpetuação de desigualdades sociais. A IA aprendeu os vieses históricos presentes nos dados, associando "sucesso" a candidatos de meios privilegiados.</p>
+                                    <h5 class="font-bold text-red-800 mt-3">Mitigação</h5>
+                                    <p class="text-sm text-red-700 mt-2">Auditorias regulares ao algoritmo por equipas independentes, utilização de dados de treino mais diversificados e garantir que a decisão final é sempre tomada por um humano, com a IA a servir apenas de apoio.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Dilema 2 -->
+                        <div class="card">
+                            <div class="p-6">
+                                <h4 class="text-xl font-semibold mb-4">Dilema Ético 2: Vigilância e Privacidade</h4>
+                                <p class="text-gray-600 mb-4"><strong>Cenário:</strong> Durante um exame online, um software de proctoring com IA sinaliza o Miguel por "comportamento suspeito". A razão: o Miguel, que tem ansiedade, estava a olhar frequentemente para fora da janela para se acalmar. O sistema interpreta isto como uma tentativa de fraude.</p>
+                                <button onclick="toggleVisibility('analysis-2')" class="mt-4 w-full bg-red-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-700">Analisar o Risco</button>
+                                <div id="analysis-2" class="hidden mt-4 p-4 bg-red-50 border-l-4 border-red-500">
+                                    <h5 class="font-bold text-red-800">Análise do Risco</h5>
+                                    <p class="text-sm text-red-700 mt-2"><strong>Risco Principal:</strong> Invasão de privacidade, falta de contexto e penalização injusta de alunos com neurodivergências ou ansiedade. A IA não compreende a nuance do comportamento humano.</p>
+                                    <h5 class="font-bold text-red-800 mt-3">Mitigação</h5>
+                                    <p class="text-sm text-red-700 mt-2">Políticas de transparência sobre como os dados são recolhidos, permitir que os alunos conheçam e contestem as decisões da IA, e usar estes sistemas apenas como um alerta para revisão humana, nunca para desqualificação automática.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 5: Estratégias para a Ação (Familiar) -->
+                <div class="mb-16">
+                    <h3 class="flex items-center text-3xl font-bold text-gray-800 border-l-4 border-green-500 pl-4 mb-8"><i class="fas fa-users mr-3 text-green-500"></i>Módulo 5: Estratégias para a Ação Familiar</h3>
+                    <div class="card">
+                         <div class="p-6">
+                            <h4 class="text-xl font-semibold mb-4">Atividade: Criando um Acordo Digital Familiar</h4>
+                            <p class="text-gray-600 mb-6">Um "Acordo Digital Familiar" é uma ferramenta poderosa para promover o diálogo e o uso saudável da tecnologia em casa. Use esta checklist interativa para explorar os passos essenciais.</p>
+                            
+                            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                                <div id="progress-bar-family" class="bg-blue-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+
+                            <div id="checklist-family" class="space-y-4">
+                                <label class="flex items-center p-4 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer transition">
+                                    <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-3 text-gray-700"><strong>Passo 1: Reunião de Diagnóstico.</strong> Mapear os hábitos digitais atuais de cada membro da família.</span>
+                                </label>
+                                <label class="flex items-center p-4 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer transition">
+                                    <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-3 text-gray-700"><strong>Passo 2: Definição Colaborativa de Princípios.</strong> Discutir e definir valores como respeito, transparência e equilíbrio.</span>
+                                </label>
+                                <label class="flex items-center p-4 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer transition">
+                                    <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-3 text-gray-700"><strong>Passo 3: Regulamentação de Áreas-Chave.</strong> Estabelecer diretrizes para tempo, espaços e segurança.</span>
+                                </label>
+                                <label class="flex items-center p-4 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer transition">
+                                    <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-3 text-gray-700"><strong>Passo 4: Sistema de Consequências Restaurativas.</strong> Focar na aprendizagem em vez da punição.</span>
+                                </label>
+                                <label class="flex items-center p-4 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer transition">
+                                    <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-3 text-gray-700"><strong>Passo 5: Revisão e Adaptação.</strong> Agendar revisões periódicas do acordo.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Módulo 6: Plano de Ação para a Escola -->
+                <div class="mb-16">
+                    <h3 class="flex items-center text-3xl font-bold text-gray-800 border-l-4 border-orange-500 pl-4 mb-8"><i class="fas fa-school mr-3 text-orange-500"></i>Módulo 6: Plano de Ação para a Escola</h3>
+                    <div class="card">
+                         <div class="p-6">
+                            <h4 class="text-xl font-semibold mb-4">Atividade: Construir um Plano de Educação Digital Escolar</h4>
+                            <p class="text-gray-600 mb-6">Implementar uma cultura digital saudável na escola requer uma estratégia clara. Use esta checklist para delinear os pilares de um plano de ação eficaz.</p>
+                            
+                            <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+                                <div id="progress-bar-school" class="bg-orange-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+
+                            <div id="checklist-school" class="space-y-4">
+                                <label class="flex items-center p-4 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer transition">
+                                    <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                                    <span class="ml-3 text-gray-700"><strong>Fase 1: Diagnóstico e Objetivos.</strong> Avaliar a maturidade digital da escola (infraestrutura, competências) e definir metas claras e mensuráveis.</span>
+                                </label>
+                                <label class="flex items-center p-4 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer transition">
+                                    <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                                    <span class="ml-3 text-gray-700"><strong>Fase 2: Formação Docente.</strong> Capacitar os professores com formação contínua em ferramentas digitais, pedagogia inovadora e ética digital.</span>
+                                </label>
+                                <label class="flex items-center p-4 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer transition">
+                                    <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                                    <span class="ml-3 text-gray-700"><strong>Fase 3: Revisão Curricular.</strong> Integrar as competências digitais de forma transversal no currículo, em vez de as isolar numa única disciplina.</span>
+                                </label>
+                                <label class="flex items-center p-4 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer transition">
+                                    <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                                    <span class="ml-3 text-gray-700"><strong>Fase 4: Envolvimento da Comunidade.</strong> Criar workshops e canais de comunicação para envolver pais e encarregados de educação na estratégia digital.</span>
+                                </label>
+                                <label class="flex items-center p-4 bg-gray-100 rounded-lg hover:bg-gray-200 cursor-pointer transition">
+                                    <input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-orange-600 focus:ring-orange-500">
+                                    <span class="ml-3 text-gray-700"><strong>Fase 5: Monitorização e Avaliação.</strong> Definir indicadores de sucesso e avaliar regularmente o impacto do plano para fazer ajustes contínuos.</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Módulo 7: Recursos e Glossário -->
+                <div>
+                    <h3 class="flex items-center text-3xl font-bold text-gray-800 border-l-4 border-indigo-500 pl-4 mb-8"><i class="fas fa-book-open mr-3 text-indigo-500"></i>Módulo 7: Recursos e Glossário</h3>
+                    <div class="card p-6">
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="text-xl font-semibold mb-4">Recursos Adicionais</h4>
+                                <ul class="list-none space-y-3">
+                                    <li><a href="http://www.internetsegura.pt/" target="_blank" class="flex items-center text-blue-600 hover:underline"><i class="fas fa-external-link-alt mr-2"></i>Centro Internet Segura</a></li>
+                                    <li><a href="https://education.ec.europa.eu/pt-pt/focus-topics/digital-education/plan" target="_blank" class="flex items-center text-blue-600 hover:underline"><i class="fas fa-external-link-alt mr-2"></i>Plano de Ação para a Educação Digital (UE)</a></li>
+                                    <li><a href="https://www.dge.mec.pt/recursos" target="_blank" class="flex items-center text-blue-600 hover:underline"><i class="fas fa-external-link-alt mr-2"></i>Direção-Geral da Educação - Recursos</a></li>
+                                    <li><a href="https://www.incode2030.gov.pt/" target="_blank" class="flex items-center text-blue-600 hover:underline"><i class="fas fa-external-link-alt mr-2"></i>Iniciativa Nacional Competências Digitais</a></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-semibold mb-4">Glossário Interativo</h4>
+                                <div class="space-y-2">
+                                    <button onclick="toggleAccordion(this)" class="w-full text-left p-3 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium flex justify-between items-center transition">
+                                        <span>Literacia Digital</span>
+                                        <i class="fas fa-plus transition-transform"></i>
+                                    </button>
+                                    <div class="accordion-content">
+                                        <p class="p-3 text-sm text-gray-600 border-l-2 border-indigo-500 ml-2">Capacidade de aceder, avaliar, criar e comunicar informação através de tecnologias digitais. Vai além do simples uso de ferramentas.</p>
+                                    </div>
+                                    <button onclick="toggleAccordion(this)" class="w-full text-left p-3 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium flex justify-between items-center transition">
+                                        <span>Viés Algorítmico (Bias)</span>
+                                        <i class="fas fa-plus transition-transform"></i>
+                                    </button>
+                                    <div class="accordion-content">
+                                        <p class="p-3 text-sm text-gray-600 border-l-2 border-indigo-500 ml-2">Ocorre quando um sistema de IA reflete os preconceitos existentes nos dados com que foi treinado, levando a resultados injustos ou discriminatórios.</p>
+                                    </div>
+                                    <button onclick="toggleAccordion(this)" class="w-full text-left p-3 bg-gray-100 hover:bg-gray-200 rounded-lg font-medium flex justify-between items-center transition">
+                                        <span>Proctoring Online</span>
+                                        <i class="fas fa-plus transition-transform"></i>
+                                    </button>
+                                    <div class="accordion-content">
+                                        <p class="p-3 text-sm text-gray-600 border-l-2 border-indigo-500 ml-2">Software utilizado para monitorizar estudantes durante exames à distância, recorrendo a webcams, microfones e análise de ecrã para prevenir fraudes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+           <!-- Relatório de Políticas de IA -->
+            <section id="policy-report" class="tab-content hidden">
+                <div class="bg-white p-8 md:p-12 rounded-lg shadow-lg prose prose-lg max-w-none">
+                    <h2 class="text-center text-4xl font-extrabold text-gray-900 !mb-2">A Integração da Inteligência Artificial em Ambientes Educativos</h2>
+                    <p class="text-center text-xl text-gray-600 !mt-0">Um Guia para a Formulação de Políticas</p>
+                    
+                    <hr class="my-8">
+
+                    <h3><strong>Relatório Executivo</strong></h3>
+                    <p>A rápida ascensão da Inteligência Artificial (IA) apresenta oportunidades e desafios sem precedentes para o setor da educação. Este relatório, informado pelas melhores práticas e investigações atuais, oferece uma análise aprofundada sobre a integração estratégica da IA nos sistemas de ensino. O objetivo é fornecer a decisores políticos, administradores escolares e educadores um quadro de referência para a formulação de políticas institucionais que promovam o uso eficaz, ético e equitativo da tecnologia, garantindo que esta serve como um catalisador para a aprendizagem e não como um fim em si mesma.</p>
+                    
+                    <h3><strong>1. Introdução: O Contexto da Transformação Digital</strong></h3>
+                    <p>Vivemos numa era de disrupção tecnológica acelerada, onde a IA se está a tornar omnipresente. Os sistemas educativos têm a responsabilidade inadiável de se adaptar, não só para preparar os alunos para o futuro do trabalho, mas também para formar cidadãos digitais responsáveis. A integração da IA não deve ser reativa, mas sim uma decisão estratégica e ponderada, alinhada com os objetivos pedagógicos fundamentais e os valores da comunidade escolar.</p>
+
+                    <h3><strong>2. A Definição do Propósito da Tecnologia Educacional</strong></h3>
+                    <p>O ponto de partida para qualquer política de integração tecnológica deve ser a questão: "Com que propósito pedagógico?". A tecnologia, incluindo a IA, deve ser uma ferramenta para ampliar as capacidades dos educadores e enriquecer a experiência de aprendizagem dos alunos. As políticas devem estipular que a adoção de qualquer ferramenta de IA seja precedida por uma avaliação clara do seu valor agregado ao processo de ensino-aprendizagem, evitando a "inovação pela inovação".</p>
+                    <ul>
+                        <li><strong>Foco Pedagógico:</strong> As ferramentas devem apoiar a diferenciação pedagógica, a aprendizagem personalizada e o desenvolvimento de competências críticas.</li>
+                        <li><strong>Valor Acrescentado:</strong> A tecnologia deve permitir realizar tarefas que seriam difíceis ou impossíveis sem ela, como a análise de padrões de aprendizagem em grande escala ou a criação de simulações complexas.</li>
+                    </ul>
+
+                    <h3><strong>3. Equilíbrio entre Apoio Pedagógico e Integridade Académica</strong></h3>
+                    <p>Ferramentas de IA generativa, como modelos de linguagem avançados, oferecem um potencial imenso como tutores personalizados e assistentes de pesquisa. No entanto, levantam sérias preocupações sobre a integridade académica, nomeadamente o plágio. As políticas institucionais devem abordar esta dualidade de frente, estabelecendo diretrizes claras que distinguem o uso aceitável do inadequado.</p>
+                    <ul>
+                        <li><strong>Diretrizes de Utilização:</strong> Definir claramente como e quando os alunos podem usar ferramentas de IA nos seus trabalhos, focando no desenvolvimento do pensamento crítico em vez da simples geração de respostas.</li>
+                        <li><strong>Redefinição da Avaliação:</strong> Incentivar métodos de avaliação que valorizem o processo, a criatividade e a argumentação original, em detrimento de tarefas facilmente automatizáveis.</li>
+                        <li><strong>Formação:</strong> Educar alunos e professores sobre o funcionamento destas ferramentas e as implicações éticas do seu uso.</li>
+                    </ul>
+
+                    <h3><strong>4. Privacidade e Proteção de Dados dos Alunos</strong></h3>
+                    <p>Os sistemas de IA aprendem com base em dados. Nos contextos educativos, isto significa que dados sensíveis dos alunos (desempenho, comportamento, etc.) são frequentemente recolhidos e analisados. A proteção destes dados é de importância capital. As políticas devem ser rigorosas e transparentes, em conformidade com regulamentos como o Regulamento Geral sobre a Proteção de Dados (RGPD) e os princípios do Regulamento dos Serviços Digitais (DSA).</p>
+                    <ul>
+                        <li><strong>Transparência e Consentimento:</strong> As escolas devem informar claramente os pais e alunos sobre que dados são recolhidos, como são utilizados e por quem. O consentimento informado é crucial.</li>
+                        <li><strong>Seleção de Fornecedores:</strong> Estabelecer critérios rigorosos para a seleção de fornecedores de tecnologia, garantindo que cumprem as mais elevadas normas de segurança e privacidade de dados.</li>
+                        <li><strong>Minimização de Dados:</strong> Adotar o princípio da minimização, recolhendo apenas os dados estritamente necessários para atingir os objetivos pedagógicos definidos.</li>
+                    </ul>
+
+                    <h3><strong>5. A Necessidade Crítica da Literacia Digital e de IA</strong></h3>
+                    <p>A eficácia de qualquer política tecnológica depende da capacidade da comunidade escolar para a implementar. A falta de formação adequada para professores é um dos maiores obstáculos à integração digital. É imperativo investir maciçamente no desenvolvimento profissional contínuo, capacitando os educadores não apenas a usar as ferramentas, mas a compreendê-las criticamente.</p>
+                    <ul>
+                        <li><strong>Formação de Professores:</strong> Programas de formação contínua que abordem tanto as competências técnicas como as pedagógicas e éticas da utilização da IA.</li>
+                        <li><strong>Currículo para Alunos:</strong> Integrar a literacia de IA no currículo, ensinando os alunos sobre como a IA funciona, os seus benefícios, riscos e impacto na sociedade. O objetivo é formar utilizadores críticos e informados, não apenas consumidores passivos de tecnologia.</li>
+                    </ul>
+
+                    <h3><strong>6. Recomendações para Políticas Institucionais</strong></h3>
+                    <ol>
+                        <li><strong>Criar um Comité de Ética Digital:</strong> Composto por administradores, professores, pais e especialistas externos para avaliar novas tecnologias e rever políticas existentes.</li>
+                        <li><strong>Desenvolver um Quadro de Utilização Aceitável de IA:</strong> Um documento claro que defina os limites e as expectativas para alunos e funcionários.</li>
+                        <li><strong>Priorizar o Investimento em Formação Contínua:</strong> Alocar recursos significativos para o desenvolvimento profissional dos educadores.</li>
+                        <li><strong>Estabelecer Parcerias Estratégicas:</strong> Colaborar com universidades, empresas e outras organizações para se manter a par das melhores práticas e inovações.</li>
+                        <li><strong>Garantir Acesso Equitativo:</strong> Assegurar que a integração da IA não aumenta as desigualdades existentes, garantindo que todos os alunos têm acesso às ferramentas e à conetividade necessárias.</li>
+                        <li><strong>Promover o Diálogo Contínuo:</strong> Manter uma comunicação aberta e transparente com toda a comunidade escolar sobre os benefícios, desafios e evolução das políticas de tecnologia.</li>
+                    </ol>
+
+                    <h3><strong>7. Conclusão</strong></h3>
+                    <p>A integração da Inteligência Artificial na educação não é uma questão de "se", mas de "como". Uma abordagem proativa, estratégica e centrada no ser humano é essencial. Ao focarem-se no propósito pedagógico, ao equilibrarem o apoio com a integridade, ao protegerem a privacidade e ao investirem na literacia digital, as instituições de ensino podem aproveitar o poder da IA para criar ambientes de aprendizagem mais eficazes, envolventes e preparados para os desafios do século XXI. A formulação de políticas claras e ponderadas é o primeiro e mais crucial passo neste percurso.</p>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white mt-12 pt-10 pb-6">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Sobre a Plataforma</h3>
+                    <p class="text-gray-400">Um recurso educativo interativo para explorar os desafios e oportunidades da era digital na educação, baseado em investigação e boas práticas.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Navegação</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#learning-environment" class="text-gray-400 hover:text-white transition">Ambiente de Aprendizagem</a></li>
+                        <li><a href="#policy-report" class="text-gray-400 hover:text-white transition">Relatório de Políticas de IA</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Recursos</h3>
+                     <ul class="list-none space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Centro Internet Segura</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Plano de Ação para a Educação Digital (UE)</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Competências Digitais (INCoDe.2030)</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700 text-center text-gray-500">
+                <p>&copy; 2025 Plataforma de Educação Digital. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica de navegação por abas
+        function showTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            if (element) {
+                element.classList.add('active');
+            } else {
+                document.querySelector(`.tab-button[href="#${tabId}"]`).classList.add('active');
+            }
+            document.getElementById('mobile-nav').value = tabId;
+        }
+
+        // Lógica do Quiz
+        function checkAnswer(button, isCorrect) {
+            const feedbackEl = document.getElementById('quiz-feedback-1');
+            const parent = button.parentElement;
+            
+            parent.querySelectorAll('.quiz-option').forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('correct', 'incorrect');
+            });
+
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedbackEl.innerHTML = `<i class="fas fa-check-circle mr-2"></i>Correto! É fundamental verificar a fonte e cruzar informações.`;
+                feedbackEl.className = 'text-sm font-medium mt-2 text-green-600';
+            } else {
+                button.classList.add('incorrect');
+                feedbackEl.innerHTML = `<i class="fas fa-times-circle mr-2"></i>Incorreto. Desenvolver um espírito crítico é a base da literacia digital.`;
+                feedbackEl.className = 'text-sm font-medium mt-2 text-red-600';
+            }
+            feedbackEl.classList.add('fade-in');
+        }
+
+        // Lógica do Cenário
+        function showScenarioFeedback() {
+            const choice = document.getElementById('cyberbullying-scenario').value;
+            const feedbackEl = document.getElementById('scenario-feedback');
+            
+            let feedbackText = '';
+            if (choice === 'support') {
+                feedbackText = '<strong><i class="fas fa-star text-yellow-500 mr-2"></i>Excelente escolha!</strong> Apoiar a vítima e reportar a um adulto responsável é a abordagem mais segura e construtiva.';
+            } else if (choice === 'confront') {
+                feedbackText = '<strong><i class="fas fa-exclamation-triangle text-orange-500 mr-2"></i>Cuidado.</strong> Confrontar os agressores publicamente pode escalar o conflito. A abordagem mais segura é reportar.';
+            } else {
+                feedbackText = '<strong><i class="fas fa-lightbulb text-blue-500 mr-2"></i>Pense novamente.</strong> Ignorar o problema permite que o bullying continue. A omissão pode ser prejudicial.';
+            }
+            
+            feedbackEl.innerHTML = feedbackText;
+            feedbackEl.style.display = 'block';
+            feedbackEl.classList.add('fade-in');
+        }
+
+        // Lógica de Drag and Drop
+        let draggedItem = null;
+        document.querySelectorAll('.draggable').forEach(item => {
+            item.addEventListener('dragstart', (e) => {
+                draggedItem = e.target;
+                e.dataTransfer.effectAllowed = 'move';
+                setTimeout(() => e.target.style.opacity = '0.5', 0);
+            });
+
+            item.addEventListener('dragend', (e) => {
+                setTimeout(() => {
+                    e.target.style.opacity = '1';
+                    draggedItem = null;
+                }, 0);
+            });
+        });
+
+        function drop(e) {
+            e.preventDefault();
+            const dropZone = e.target.closest('.drop-zone');
+            if (dropZone && draggedItem && dropZone.dataset.benefit === draggedItem.dataset.benefit) {
+                dropZone.innerHTML = ''; // Limpar o texto de placeholder
+                dropZone.appendChild(draggedItem);
+                draggedItem.draggable = false;
+                draggedItem.style.cursor = 'default';
+                dropZone.style.borderColor = '#22c55e';
+                dropZone.style.backgroundColor = '#dcfce7';
+                dropZone.classList.remove('over');
+            }
+        }
+        
+        function dragEnter(e) {
+            e.preventDefault();
+            const dropZone = e.target.closest('.drop-zone');
+            if (dropZone) {
+                dropZone.classList.add('over');
+            }
+        }
+
+        function dragLeave(e) {
+            const dropZone = e.target.closest('.drop-zone');
+            if (dropZone) {
+                dropZone.classList.remove('over');
+            }
+        }
+        
+        // Lógica genérica da Barra de Progresso
+        function setupProgressListener(checklistId, progressBarId) {
+            const checklist = document.getElementById(checklistId);
+            if (!checklist) return;
+            const checkboxes = checklist.querySelectorAll('input[type="checkbox"]');
+            const progressBar = document.getElementById(progressBarId);
+
+            function updateProgress() {
+                const checkedCount = checklist.querySelectorAll('input[type="checkbox"]:checked').length;
+                const total = checkboxes.length;
+                const percentage = total > 0 ? (checkedCount / total) * 100 : 0;
+                progressBar.style.width = percentage + '%';
+            }
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateProgress);
+            });
+            updateProgress(); // Initial call
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setupProgressListener('checklist-family', 'progress-bar-family');
+            setupProgressListener('checklist-school', 'progress-bar-school');
+        });
+
+
+        // Lógica do Accordion
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            // The icon to toggle is always the last `<i>` element in the button
+            const icon = button.querySelector('i:last-child');
+            
+            if (!icon || !content || !content.classList.contains('accordion-content')) {
+                return; // Exit if elements are not found
+            }
+            
+            const isCurrentlyOpen = content.style.maxHeight;
+
+            // Close all other accordions in the same group first
+            const parentContainer = button.closest('.space-y-4, .space-y-2');
+            if (parentContainer) {
+                parentContainer.querySelectorAll('.accordion-content').forEach(item => {
+                    // If an item is open, and it's not the one we just clicked, close it
+                    if (item.style.maxHeight && item !== content) {
+                        item.style.maxHeight = null;
+                        const otherButton = item.previousElementSibling;
+                        const otherIcon = otherButton.querySelector('i:last-child');
+                        if (otherIcon) {
+                            otherIcon.style.transform = 'rotate(0deg)';
+                            // Restore the original 'closed' icon class
+                            if (otherIcon.classList.contains('fa-minus')) {
+                                if (otherButton.innerHTML.includes('fa-chevron-down')) {
+                                    otherIcon.classList.replace('fa-minus', 'fa-chevron-down');
+                                } else {
+                                    otherIcon.classList.replace('fa-minus', 'fa-plus');
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Now, toggle the state of the clicked accordion
+            if (isCurrentlyOpen) {
+                content.style.maxHeight = null;
+                icon.style.transform = 'rotate(0deg)';
+                if (icon.classList.contains('fa-minus')) {
+                    if (button.innerHTML.includes('fa-chevron-down')) {
+                        icon.classList.replace('fa-minus', 'fa-chevron-down');
+                    } else {
+                        icon.classList.replace('fa-minus', 'fa-plus');
+                    }
+                }
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(180deg)';
+                if (icon.classList.contains('fa-plus')) {
+                    icon.classList.replace('fa-plus', 'fa-minus');
+                } else if (icon.classList.contains('fa-chevron-down')) {
+                    icon.classList.replace('fa-chevron-down', 'fa-minus');
+                }
+            }
+        }
+
+
+        // Lógica para mostrar/esconder análise de risco
+        function toggleVisibility(id) {
+            const element = document.getElementById(id);
+            element.classList.toggle('hidden');
+        }
+
+    </script>
+</body>
+</html>
+
